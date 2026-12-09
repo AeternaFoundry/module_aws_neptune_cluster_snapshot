@@ -6,12 +6,17 @@ Required:
     - db_cluster_snapshot_identifier
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
     db_cluster_identifier          = string
     db_cluster_snapshot_identifier = string
     region                         = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
